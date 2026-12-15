@@ -30,7 +30,9 @@ const { Content } = await render(n);
 			<h2 style={`view-transition-name: title-${n.id}`}>{n.data.title}</h2>
 		</div>
 
-		<Content />
+		<div class="prose">
+			<Content />
+		</div>
 	</article>
 </Layout>
 
@@ -68,6 +70,10 @@ const { Content } = await render(n);
 		bottom: 16px;
 		padding-inline: 16px;
 		z-index: 1;
+	}
+
+	.prose > :global(* + *) {
+		margin-top: 1em;
 	}
 
 	@media screen and (min-width: 648px) {
