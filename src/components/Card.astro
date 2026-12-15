@@ -13,7 +13,12 @@ interface Props {
 const { id, title, description, url, image } = Astro.props;
 ---
 
-<article style={`--vt: cover-${id}`}>
+<article
+	style={{
+		'--vt-cover': `cover-${id}`,
+		'--vt-title': `title-${id}`,
+	}}
+>
 	<div class="coverWrapper">
 		<img
 			class="cover listPageCover"
@@ -43,7 +48,11 @@ const { id, title, description, url, image } = Astro.props;
 	/* https://drafts.csswg.org/css-navigation-1/#navigation-source-pseudo */
 	/* https://caniuse.com/?search=navigation-source */
 	article:has(a:navigation-source) .cover {
-		view-transition-name: var(--vt);
+		view-transition-name: var(--vt-cover);
+	}
+
+	article:has(a:navigation-source) h2 {
+		view-transition-name: var(--vt-title);
 	}
 
 	article:hover {
