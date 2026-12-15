@@ -1,0 +1,79 @@
+:root {
+	--card-b-radius: 24px;
+	--card-padding: 16px;
+	--list-cover-b-radius: calc(var(--card-b-radius) - var(--card-padding));
+	--post-cover-b-radius: 24px;
+}
+
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+
+html {
+	background-image: linear-gradient(45deg, #080808, #161616);
+	color: #ccc;
+	font-family:
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		Roboto,
+		'Noto Sans',
+		'Helvetica Neue',
+		Arial;
+	min-height: 100%;
+}
+
+body {
+	max-width: 900px;
+	margin: 0 auto;
+	padding-bottom: 16px;
+}
+
+li {
+	list-style: none;
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+}
+
+button {
+	border: none;
+	cursor: pointer;
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+.listPageCover { view-transition-class: cover to-list; }
+.postPageCover { view-transition-class: cover to-post; }
+
+::view-transition-group(.cover) {
+	animation-duration: 0.3s;
+	animation-timing-function: ease-in-out;
+}
+
+::view-transition-new(.cover),
+::view-transition-old(.cover) {
+	mix-blend-mode: normal;
+	height: 100%;
+	object-fit: cover;
+	overflow: clip;
+	animation-name: none;
+}
+
+::view-transition-old(.to-post),
+::view-transition-new(.to-list) {
+	display: none;
+}
+
+::view-transition-new(.to-post) { animation-name: to-post-cover-b-radius;}
+
+@keyframes to-post-cover-b-radius {
+	from { border-radius: var(--list-cover-b-radius); }
+	to { border-radius: var(--post-cover-b-radius); }
+}
