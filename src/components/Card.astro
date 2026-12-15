@@ -66,6 +66,22 @@ const { id, title, description, url, image } = Astro.props;
 		overflow: hidden;
 	}
 
+	.coverWrapper::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.25) 50%, transparent 70%);
+		background-size: 250% 100%;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	article:has(a:navigation-source) .coverWrapper::before {
+		opacity: 1;
+		animation: shimmer 0.75s linear infinite 0.1s backwards;
+	}
+
 	.cover {
 		display: block;
 		width: 100%;
@@ -89,5 +105,14 @@ const { id, title, description, url, image } = Astro.props;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: var(--lines, 2);
 		overflow: hidden;
+	}
+
+	@keyframes shimmer {
+		from {
+			background-position: 150% 0;
+		}
+		to {
+			background-position: -50% 0;
+		}
 	}
 </style>
