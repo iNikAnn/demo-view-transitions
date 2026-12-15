@@ -26,9 +26,9 @@ const { Content } = await render(n);
 				src={n.data.image.url}
 				alt={n.data.image.alt}
 			/>
-		</div>
 
-		<h2>{n.data.title}</h2>
+			<h2 style={`view-transition-name: title-${n.id}`}>{n.data.title}</h2>
+		</div>
 
 		<Content />
 	</article>
@@ -36,17 +36,58 @@ const { Content } = await render(n);
 
 <style>
 	.coverWrapper {
+		/* outline: 2px solid tomato; */
 		position: relative;
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		border-radius: var(--post-cover-b-radius);
 		overflow: hidden;
+		margin-bottom: 15px;
 	}
 
 	.cover {
+		position: relative;
 		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+
+	.coverWrapper::after {
+		position: absolute;
+		content: '';
+		width: 100%;
+		height: 100%;
+		inset: 0;
+		background-image: linear-gradient(to top, #080808, transparent 50%);
+		animation: fade-in 0.3s 0.3s both;
+	}
+
+	h2 {
+		position: absolute;
+		bottom: 16px;
+		padding-inline: 16px;
+		z-index: 1;
+	}
+
+	@media screen and (min-width: 648px) {
+		.coverWrapper::after {
+			background-image: linear-gradient(to top, #080808, transparent 33%);
+		}
+
+		h2 {
+			bottom: 32px;
+			padding-inline: 32px;
+		}
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+
+		to {
+			opacity: 1;
+		}
 	}
 </style>
