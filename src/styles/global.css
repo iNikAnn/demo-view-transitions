@@ -28,7 +28,7 @@ html {
 body {
 	max-width: 900px;
 	margin: 0 auto;
-	padding-bottom: 16px;
+	padding: 16px;
 }
 
 li {
@@ -52,7 +52,7 @@ button {
 .listPageCover { view-transition-class: cover to-list; }
 .postPageCover { view-transition-class: cover to-post; }
 
-::view-transition-group(.cover) {
+::view-transition-group(*) {
 	animation-duration: 0.3s;
 	animation-timing-function: ease-in-out;
 }
