@@ -14,7 +14,7 @@ const news = await getCollection('news');
 					id={n.id}
 					title={n.data.title}
 					description={n.data.description}
-					url={`/news/${n.id}`}
+					url={`${import.meta.env.BASE_URL}/news/${n.id}`}
 					image={n.data.image}
 				/>
 			</li>
