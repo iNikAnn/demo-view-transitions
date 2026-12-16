@@ -32,6 +32,31 @@ const base = import.meta.env.BASE_URL;
 			media="(prefers-color-scheme: dark)"
 		/>
 		<title>demo-view-transitions</title>
+
+		<meta
+			property="og:type"
+			content="website"
+		/>
+		<meta
+			property="og:title"
+			content="View Transitions demo"
+		/>
+		<meta
+			property="og:description"
+			content="A card cover grows into the post cover as one image, with no stretching and no fading."
+		/>
+		<meta
+			property="og:image"
+			content={new URL(`${base}/og-image.jpg`, Astro.site)}
+		/>
+		<meta
+			property="og:url"
+			content={Astro.url.href}
+		/>
+		<meta
+			name="twitter:card"
+			content="summary_large_image"
+		/>
 	</head>
 
 	<body>
