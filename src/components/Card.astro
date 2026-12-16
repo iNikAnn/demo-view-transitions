@@ -19,17 +19,19 @@ const { id, title, description, url, image } = Astro.props;
 		'--vt-title': `title-${id}`,
 	}}
 >
-	<div class="coverWrapper">
-		<img
-			class="cover listPageCover"
-			src={image.url}
-			alt={image.alt}
-		/>
-	</div>
-
 	<a href={url}>
-		<h2 class="truncate">{title}</h2>
-		<p class="line-clamp">{description}</p>
+		<div class="coverWrapper">
+			<img
+				class="cover listPageCover"
+				src={image.url}
+				alt={image.alt}
+			/>
+		</div>
+
+		<div class="content">
+			<h2 class="truncate">{title}</h2>
+			<p class="line-clamp">{description}</p>
+		</div>
 	</a>
 </article>
 
@@ -37,9 +39,8 @@ const { id, title, description, url, image } = Astro.props;
 	article {
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
 		height: 100%;
-		background-color: #181818;
+		background-color: #222222;
 		border-radius: var(--card-b-radius);
 		padding: var(--card-padding);
 		flex-shrink: 0;
@@ -56,7 +57,7 @@ const { id, title, description, url, image } = Astro.props;
 	}
 
 	article:hover {
-		background-color: #222222;
+		background-color: #282828;
 	}
 
 	.coverWrapper {
@@ -89,9 +90,17 @@ const { id, title, description, url, image } = Astro.props;
 		object-fit: cover;
 	}
 
+	.content {
+		padding: 16px;
+	}
+
 	h2 {
 		font-size: 1.2rem;
 		margin-bottom: 16px;
+	}
+
+	p {
+		color: #bfbfbf;
 	}
 
 	.truncate {

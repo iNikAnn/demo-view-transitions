@@ -1,6 +1,6 @@
 :root {
 	--card-b-radius: 24px;
-	--card-padding: 16px;
+	--card-padding: 8px;
 	--list-cover-b-radius: calc(var(--card-b-radius) - var(--card-padding));
 	--post-cover-b-radius: 24px;
 }
